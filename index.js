@@ -8,7 +8,9 @@ const grpc = require('@grpc/grpc-js');
 const protoLoader = require('@grpc/proto-loader');
 
 const { callbackify } = require('util');
-const { log } = require('@rightech/utils');
+
+/** @type {Pick<Console, 'debug' | 'info' | 'error'>} */
+let log = console;
 
 const PROTO_DIR = path.join(__dirname, '.');
 const HOST_RESOLVE =
@@ -357,10 +359,17 @@ class Registry {
   }
 }
 
-let registry = new Registry();
+const registry = new Registry();
+
 module.exports = {
   registry,
 
-  /** ric modules compat */
-  init: () => registry
+  /**
+   * A supplied logger replaces the logger for all current and future clients and servers.
+   * @param {{ interfaces?: { logger?: typeof log } }} [app]
+   */
+  init(app) {
+    log = app?.interfaces?.logger ?? log;
+    return registry;
+  }
 };

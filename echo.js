@@ -1,7 +1,5 @@
-const { log } = require("@rightech/utils");
+// The standalone echo server logs through the default registry's console.
 const { registry } = require(".");
-
-log.setOptions({ level: /* debug*/ 4 });
 
 registry
   .addServer("ric-echo", {
